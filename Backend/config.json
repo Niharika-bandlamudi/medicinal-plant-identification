@@ -1,0 +1,19 @@
+{
+  "use_quantum": true,
+  "img_size": 300,
+  "n_qubits": 8,
+  "n_qlayers": 3,
+  "num_classes": 40,
+  "mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "test_acc_no_tta": 0.9947089947089947,
+  "train_seed": 42
+}

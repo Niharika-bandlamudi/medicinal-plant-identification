@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Medicinal Plant AI</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- PDF Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
+
+    <style>
+        /* =====================================================
+           LANGUAGE SWITCHER
+        ===================================================== */
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .language-switcher {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px;
+            background: rgba(255, 255, 255, 0.10);
+            border: 1px solid rgba(255, 255, 255, 0.20);
+            border-radius: 10px;
+        }
+
+        .lang-btn {
+            border: none;
+            background: transparent;
+            color: #dcefe2;
+            padding: 7px 11px;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .lang-btn:hover {
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .lang-btn.active {
+            background: #ffffff;
+            color: #17613e;
+        }
+
+        @media (max-width: 750px) {
+            .header-right {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+
+
+<body>
+
+<!-- =====================================================
+     HEADER
+===================================================== -->
+
+<header class="header">
+
+    <div class="header-container">
+
+        <a href="#home" class="brand">
+
+            <div class="brand-logo">
+                🌿
+            </div>
+
+            <div class="brand-text">
+                <h1 id="brandTitle">Medicinal Plant AI</h1>
+                <p id="brandSubtitle">
+                    Intelligent Medicinal Plant Classification System
+                </p>
+            </div>
+
+        </a>
+
+
+        <div class="header-right">
+
+            <!-- LANGUAGE -->
+            <div class="language-switcher">
+
+                <button
+                    id="langEN"
+                    class="lang-btn active"
+                    type="button">
+                    EN
+                </button>
+
+                <button
+                    id="langTE"
+                    class="lang-btn"
+                    type="button">
+                    తెలుగు
+                </button>
+
+                <button
+                    id="langHI"
+                    class="lang-btn"
+                    type="button">
+                    हिन्दी
+                </button>
+
+            </div>
+
+
+            <!-- NAVIGATION -->
+            <nav class="navigation">
+
+                <a href="#home" id="navHome">
+                    Home
+                </a>
+
+                <a href="#classifier" id="navClassifier">
+                    Classifier
+                </a>
+
+                <a href="#about" id="navAbout">
+                    About
+                </a>
+
+            </nav>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main class="main-container">
+
+
+    <!-- =================================================
+         HOME / HERO
+    ================================================== -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-badge" id="heroBadge">
+            HYBRID QUANTUM AI
+        </div>
+
+
+        <h2 id="heroTitle">
+            Medicinal Plant
+            <span>Classification</span>
+        </h2>
+
+
+        <p
+            class="hero-description"
+            id="heroDescription">
+
+            Upload a leaf image and identify the medicinal plant
+            using our Hybrid Quantum AI model with EfficientNet-B3.
+
+        </p>
+
+
+        <button
+            type="button"
+            class="btn btn-primary hero-button"
+            id="startButton"
+            onclick="document.getElementById('classifier').scrollIntoView({behavior:'smooth'})">
+
+            Start Classification →
+
+        </button>
+
+
+        <!-- MODEL FEATURES -->
+
+        <div class="feature-list">
+
+            <div class="feature-card">
+
+                <span class="feature-icon">
+                    🌿
+                </span>
+
+                <strong>
+                    40+
+                </strong>
+
+                <small id="featurePlants">
+                    Plant Categories
+                </small>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <span class="feature-icon">
+                    🧠
+                </span>
+
+                <strong>
+                    AI
+                </strong>
+
+                <small id="featureAI">
+                    Deep Learning
+                </small>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <span class="feature-icon">
+                    ⚛️
+                </span>
+
+                <strong>
+                    8
+                </strong>
+
+                <small id="featureQuantum">
+                    Quantum Qubits
+                </small>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         CLASSIFIER TITLE
+    ================================================== -->
+
+    <section
+        class="classifier-heading"
+        id="classifier">
+
+        <span
+            class="section-label"
+            id="classifierLabel">
+
+            AI CLASSIFIER
+
+        </span>
+
+
+        <h2 id="classifierTitle">
+            Identify Your Medicinal Plant
+        </h2>
+
+
+        <p id="classifierDescription">
+            Follow the steps below to analyze your plant image.
+        </p>
+
+    </section>
+
+
+
+    <!-- =================================================
+         STEP 01
+    ================================================== -->
+
+    <section class="step-card">
+
+        <div class="step-header">
+
+            <span class="step-number">
+                01
+            </span>
+
+            <div class="step-title">
+
+                <h3 id="step1Title">
+                    Select Plant Image
+                </h3>
+
+                <p id="step1Description">
+                    Choose an image from your computer or use your camera.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <input
+            type="file"
+            id="fileInput"
+            accept="image/jpeg,image/jpg,image/png,image/webp"
+            hidden
+        >
+
+
+        <div class="upload-area">
+
+            <div class="upload-icon">
+                📷
+            </div>
+
+            <h4 id="uploadTitle">
+                Upload a plant leaf image
+            </h4>
+
+            <p id="uploadDescription">
+                JPG, JPEG, PNG or WEBP
+            </p>
+
+
+            <div class="button-row">
+
+                <button
+                    id="chooseImageButton"
+                    class="btn btn-primary"
+                    type="button">
+
+                    📁 <span id="chooseImageText">Choose Image</span>
+
+                </button>
+
+
+                <button
+                    id="cameraButton"
+                    class="btn btn-outline"
+                    type="button">
+
+                    📷 <span id="cameraText">Use Camera</span>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         CAMERA
+    ================================================== -->
+
+    <section
+        id="cameraSection"
+        class="step-card hidden">
+
+        <div class="step-header">
+
+            <span class="step-number">
+                📷
+            </span>
+
+            <div class="step-title">
+
+                <h3 id="cameraTitle">
+                    Capture Plant Image
+                </h3>
+
+                <p id="cameraDescription">
+                    Keep the leaf clearly visible inside the camera.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="camera-wrapper">
+
+            <video
+                id="cameraVideo"
+                autoplay
+                playsinline>
+            </video>
+
+        </div>
+
+
+        <canvas
+            id="cameraCanvas"
+            hidden>
+        </canvas>
+
+
+        <div class="button-row">
+
+            <button
+                id="captureButton"
+                class="btn btn-primary"
+                type="button">
+
+                📸 <span id="captureText">Capture Image</span>
+
+            </button>
+
+
+            <button
+                id="closeCameraButton"
+                class="btn btn-outline"
+                type="button">
+
+                ✕ <span id="closeCameraText">Close</span>
+
+            </button>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         STEP 02
+    ================================================== -->
+
+    <section
+        id="previewStep"
+        class="step-card hidden">
+
+        <div class="step-header">
+
+            <span class="step-number">
+                02
+            </span>
+
+            <div class="step-title">
+
+                <h3 id="previewTitle">
+                    Preview Image
+                </h3>
+
+                <p id="previewDescription">
+                    Check the image before starting AI identification.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="preview-container">
+
+            <img
+                id="imagePreview"
+                src=""
+                alt="Selected plant image">
+
+        </div>
+
+
+        <button
+            id="predictButton"
+            class="btn btn-primary identify-btn"
+            type="button">
+
+            🔍 <span id="identifyText">Identify Plant</span>
+
+        </button>
+
+    </section>
+
+
+
+    <!-- =================================================
+         LOADING
+    ================================================== -->
+
+    <section
+        id="loadingSection"
+        class="loading-card hidden">
+
+        <div class="spinner"></div>
+
+        <h3 id="loadingTitle">
+            Analyzing Plant...
+        </h3>
+
+        <p id="loadingDescription">
+            Please wait while the AI model processes your image.
+        </p>
+
+
+        <div class="loading-info">
+
+            <span id="loading1">
+                ✓ Image Processing
+            </span>
+
+            <span id="loading2">
+                ✓ AI Classification
+            </span>
+
+            <span id="loading3">
+                ✓ Quantum Analysis
+            </span>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         STEP 03
+    ================================================== -->
+
+    <section
+        id="resultSection"
+        class="step-card hidden">
+
+        <div class="step-header">
+
+            <span class="step-number">
+                03
+            </span>
+
+            <div class="step-title">
+
+                <h3 id="resultTitle">
+                    Plant Identification Result
+                </h3>
+
+                <p id="resultDescription">
+                    Result generated by the Hybrid Quantum AI model.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="result-box">
+
+            <div class="result-left">
+
+                <span
+                    class="result-label"
+                    id="identifiedPlantLabel">
+
+                    IDENTIFIED PLANT
+
+                </span>
+
+                <h2 id="plantName">
+                    -
+                </h2>
+
+            </div>
+
+
+            <div class="confidence">
+
+                <span id="confidenceLabel">
+                    CONFIDENCE
+                </span>
+
+                <strong id="confidence">
+                    0%
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <div
+            id="lowConfidenceWarning"
+            class="warning hidden">
+
+            ⚠️
+            <span id="lowConfidenceText">
+                The model confidence is low.
+                Please try a clearer plant leaf image.
+            </span>
+
+        </div>
+
+
+        <div class="prediction-section">
+
+            <h4 id="topPredictionsTitle">
+                Top Predictions
+            </h4>
+
+            <div id="topPredictions"></div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         STEP 04
+    ================================================== -->
+
+    <section
+        id="medicinalStep"
+        class="step-card hidden">
+
+        <div class="step-header">
+
+            <span class="step-number">
+                04
+            </span>
+
+            <div class="step-title">
+
+                <h3 id="medicinalTitle">
+                    Medicinal Information
+                </h3>
+
+                <p id="medicinalDescription">
+                    Important information about the identified plant.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- SCIENTIFIC NAME -->
+
+        <div class="info-box">
+
+            <div class="info-icon">
+                🔬
+            </div>
+
+            <div>
+
+                <h4 id="scientificNameLabel">
+                    Scientific Name
+                </h4>
+
+                <p id="scientificName">
+                    -
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- PARTS USED -->
+
+        <div class="info-box">
+
+            <div class="info-icon">
+                🌱
+            </div>
+
+            <div>
+
+                <h4 id="partsUsedLabel">
+                    Parts Used
+                </h4>
+
+                <p id="partsUsed">
+                    -
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- WHY MEDICINAL -->
+
+        <div class="wide-info-box">
+
+            <h4 id="whyMedicinalLabel">
+                💚 Why is it Medicinal?
+            </h4>
+
+            <p id="whyMedicinal">
+                -
+            </p>
+
+        </div>
+
+
+
+        <!-- USES -->
+
+        <div class="wide-info-box">
+
+            <h4 id="medicinalUsesLabel">
+                💊 Medicinal Uses
+            </h4>
+
+            <ul id="usesList"></ul>
+
+        </div>
+
+
+
+        <!-- PRECAUTIONS -->
+
+        <div class="wide-info-box precaution">
+
+            <h4 id="precautionsLabel">
+                ⚠️ Precautions
+            </h4>
+
+            <p id="precautionText">
+                -
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         STEP 05
+    ================================================== -->
+
+    <section
+        id="gradcamSection"
+        class="step-card hidden">
+
+        <div class="step-header">
+
+            <span class="step-number">
+                05
+            </span>
+
+            <div class="step-title">
+
+                <h3 id="gradcamTitle">
+                    AI Explainability – Grad-CAM
+                </h3>
+
+                <p id="gradcamDescription">
+                    Visual explanation showing which parts of the leaf
+                    influenced the AI prediction.
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ORIGINAL IMAGE -->
+
+        <div class="gradcam-card">
+
+            <h4 id="originalImageTitle">
+                Original Image
+            </h4>
+
+            <div class="gradcam-image">
+
+                <img
+                    id="gradcamOriginal"
+                    src=""
+                    alt="Original image">
+
+            </div>
+
+        </div>
+
+
+
+        <!-- HEATMAP -->
+
+        <div class="gradcam-card">
+
+            <h4 id="heatmapTitle">
+                AI Attention Heatmap
+            </h4>
+
+            <div class="gradcam-image">
+
+                <img
+                    id="gradcamHeatmap"
+                    src=""
+                    alt="Grad CAM heatmap">
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         STEP 06
+    ================================================== -->
+
+    <section
+        id="reportStep"
+        class="step-card report-section hidden">
+
+        <div class="step-header">
+
+            <span class="step-number">
+                06
+            </span>
+
+            <div class="step-title">
+
+                <h3 id="reportTitle">
+                    Download Plant Report
+                </h3>
+
+                <p id="reportDescription">
+                    Save the complete plant identification and
+                    medicinal information as a PDF.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="report-box">
+
+            <div class="report-icon">
+                📄
+            </div>
+
+            <div class="report-content">
+
+                <h4 id="reportBoxTitle">
+                    Medicinal Plant Report
+                </h4>
+
+                <p id="reportBoxDescription">
+                    Includes plant image, plant name, confidence,
+                    scientific name, medicinal uses and precautions.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <button
+            id="downloadReportButton"
+            class="btn btn-primary download-btn"
+            type="button">
+
+            📄 <span id="downloadText">
+                Download PDF Report
+            </span>
+
+        </button>
+
+    </section>
+
+
+
+    <!-- =================================================
+         ABOUT
+    ================================================== -->
+
+    <section
+        class="about-section"
+        id="about">
+
+        <div class="about-title">
+
+            <span>
+                🧠
+            </span>
+
+            <h3 id="aboutTitle">
+                About the System
+            </h3>
+
+        </div>
+
+
+        <p id="aboutDescription">
+
+            This system combines EfficientNet-B3 deep learning
+            with an 8-qubit quantum neural network branch for
+            medicinal plant classification and AI explainability.
+
+        </p>
+
+
+        <div class="about-features">
+
+            <div>
+
+                <strong>
+                    EfficientNet-B3
+                </strong>
+
+                <span id="aboutEfficient">
+                    Image Classification
+                </span>
+
+            </div>
+
+
+            <div>
+
+                <strong>
+                    Quantum AI
+                </strong>
+
+                <span id="aboutQuantum">
+                    8-Qubit Processing
+                </span>
+
+            </div>
+
+
+            <div>
+
+                <strong>
+                    Grad-CAM
+                </strong>
+
+                <span id="aboutGradcam">
+                    AI Explainability
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="footer">
+
+    <h3>
+        🌿 Medicinal Plant AI
+    </h3>
+
+    <p id="footerText">
+        Educational and research purposes only.
+    </p>
+
+</footer>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script src="script.js"></script>
+
+</body>
+</html>
